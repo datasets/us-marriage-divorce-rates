@@ -1,0 +1,230 @@
+{
+  "name": "us-marriage-divorce-rates",
+  "title": "US marriage and divorce rates",
+  "description": "Marriages and divorces in the US per 1,000 people, every year since 2000, and by state since 1990. The marriage rate fell from 8.2 to 6.3 between 2000 and 2024; the divorce rate fell faster, from 4.0 to 2.3.",
+  "keywords": [
+    "us marriage rate",
+    "us divorce rate",
+    "marriage rate by state",
+    "divorce rate by state",
+    "marriage statistics",
+    "cdc nchs marriage divorce"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US federal government (CDC National Center for Health Statistics).",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC/NCHS National Vital Statistics System, Marriage and Divorce (FastStats) data tables: national marriage and divorce rates 2000-2024; marriage and divorce rates by state 1990, 1995 and 2000-2024",
+      "path": "https://www.cdc.gov/nchs/fastats/marriage-divorce.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "status": "enriched",
+  "resources": [
+    {
+      "path": "data/us-marriage-divorce-national.csv",
+      "name": "national",
+      "title": "US marriages and divorces per year, with rates per 1,000 people",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "marriages",
+            "type": "integer",
+            "description": "Provisional number of marriages (rounded to the nearest thousand before 2013)."
+          },
+          {
+            "name": "marriage_population",
+            "type": "integer",
+            "description": "Population of the reporting area used for the marriage rate."
+          },
+          {
+            "name": "marriage_rate",
+            "type": "number",
+            "description": "Marriages per 1,000 total population.",
+            "unit": "per 1,000 people"
+          },
+          {
+            "name": "marriage_note",
+            "type": "string",
+            "description": "States missing from the marriage count that year, from NCHS's footnote; empty if none."
+          },
+          {
+            "name": "divorces",
+            "type": "integer",
+            "description": "Provisional number of divorces and annulments in reporting states (rounded to the nearest thousand before 2013)."
+          },
+          {
+            "name": "divorce_population",
+            "type": "integer",
+            "description": "Population of the reporting states, used for the divorce rate."
+          },
+          {
+            "name": "divorce_rate",
+            "type": "number",
+            "description": "Divorces and annulments per 1,000 population of the reporting states.",
+            "unit": "per 1,000 people"
+          },
+          {
+            "name": "divorce_note",
+            "type": "string",
+            "description": "States missing from the divorce count that year, from NCHS's footnote (California, Hawaii, Indiana, Minnesota and New Mexico in recent years)."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/us-marriage-divorce-states.csv",
+      "name": "states",
+      "title": "Marriage and divorce rates by state, 1990, 1995 and 2000-2024",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "state",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State, or District of Columbia."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year (1990, 1995, then every year from 2000)."
+          },
+          {
+            "name": "marriage_rate",
+            "type": "number",
+            "description": "Marriages by state where the wedding took place, per 1,000 residents. Empty where not available, and for 2023 (the source repeats 2022 values).",
+            "unit": "per 1,000 people"
+          },
+          {
+            "name": "divorce_rate",
+            "type": "number",
+            "description": "Divorces and annulments by state where granted, per 1,000 residents. Empty where not available.",
+            "unit": "per 1,000 people"
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "national-rates",
+      "title": "The US marriage rate fell by almost a quarter between 2000 and 2024, and the divorce rate by more than 40%",
+      "description": "Marriages and divorces per 1,000 people in the US each year. Marriages fell from 8.2 to 6.3, with a dip to 5.1 in 2020; divorces from 4.0 to 2.3 (divorce figures leave out states that do not report, including California).",
+      "resources": [
+        "national"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "fold": [
+              "marriage_rate",
+              "divorce_rate"
+            ],
+            "as": [
+              "measure",
+              "value"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.value)",
+            "as": "rate"
+          },
+          {
+            "calculate": "datum.measure === 'marriage_rate' ? 'Marriages' : 'Divorces'",
+            "as": "Per 1,000 people"
+          },
+          {
+            "calculate": "datetime(toNumber(datum.year), 6, 1)",
+            "as": "date"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "point": {
+            "size": 14
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "rate",
+            "type": "quantitative",
+            "title": "Per 1,000 people",
+            "scale": {
+              "domain": [
+                0,
+                9
+              ]
+            }
+          },
+          "color": {
+            "field": "Per 1,000 people",
+            "type": "nominal",
+            "sort": [
+              "Marriages",
+              "Divorces"
+            ],
+            "scale": {
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            },
+            "title": null
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "title": "Year"
+            },
+            {
+              "field": "Per 1,000 people",
+              "title": "Measure"
+            },
+            {
+              "field": "rate",
+              "title": "Per 1,000",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
