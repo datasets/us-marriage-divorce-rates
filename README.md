@@ -1,4 +1,4 @@
-Marriages and divorces in the US per 1,000 people, every year since 2000, and by state since 1990. The marriage rate fell from 8.2 to 6.3 between 2000 and 2024; the divorce rate fell faster, from 4.0 to 2.3. From the CDC's National Center for Health Statistics (NCHS).
+The US marriage rate fell from 8.2 per 1,000 people in 2000 to 6.3 in 2024; the divorce rate fell faster, from 4.0 to 2.3. Marriages and divorces in the US per 1,000 people, every year since 2000, and by state since 1990. From the CDC's National Center for Health Statistics (NCHS).
 
 This is a frozen snapshot of the 2000-2024 tables, retrieved on 19 December 2026 (see Upkeep).
 

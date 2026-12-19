@@ -1,7 +1,7 @@
 {
   "name": "us-marriage-divorce-rates",
   "title": "US marriage and divorce rates",
-  "description": "Marriages and divorces in the US per 1,000 people, every year since 2000, and by state since 1990. The marriage rate fell from 8.2 to 6.3 between 2000 and 2024; the divorce rate fell faster, from 4.0 to 2.3.",
+  "description": "The US marriage rate fell from 8.2 per 1,000 people in 2000 to 6.3 in 2024; the divorce rate fell faster, from 4.0 to 2.3. Marriages and divorces in the US per 1,000 people, every year since 2000, and by state since 1990.",
   "keywords": [
     "us marriage rate",
     "us divorce rate",
@@ -168,10 +168,7 @@
         ],
         "mark": {
           "type": "line",
-          "strokeWidth": 2,
-          "point": {
-            "size": 14
-          }
+          "strokeWidth": 2
         },
         "encoding": {
           "x": {
