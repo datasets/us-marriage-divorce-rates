@@ -22,7 +22,7 @@ Values are copied from the NCHS tables; footnote markers in the year cells are m
 
 ## Caveats
 
-- **Divorce figures leave out several states.** California, Hawaii, Indiana and Minnesota (and New Mexico since 2016) do not report divorces to NCHS, so the national divorce rate covers about 285 million of 340 million people, and those states have no divorce rate in recent years (Indiana in any year). Louisiana's divorce rate (under 1 per 1,000 since 2022) looks under-reported.
+- **Divorce figures leave out several states.** California, Hawaii, Indiana and Minnesota (and New Mexico since 2016) do not report divorces to NCHS, so the national divorce rate covers about 285 million of 340 million people, and those states have no divorce rate in recent years (Indiana in any year). The group has changed: the 2000 rate leaves out California, Indiana, Louisiana and Oklahoma. Louisiana's divorce rate (under 1 per 1,000 since 2022) looks under-reported.
 - **Weddings are counted where they happen**, not where the couple lives, which inflates rates in wedding destinations such as Nevada, Hawaii and Utah.
 - **No state marriage rates for 2023.** In the NCHS table every state's 2023 marriage rate repeats its 2022 rate, an error in the source, so those cells are left empty. The national figures for 2023 are not affected.
 - **Provisional counts.** NCHS publishes these as provisional figures; marriage and divorce counts before 2013 are rounded to the nearest thousand.
